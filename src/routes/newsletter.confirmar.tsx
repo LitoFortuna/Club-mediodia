@@ -38,8 +38,7 @@ function ConfirmarPage() {
         <p className="text-white/70 font-body mb-8">{message}</p>
         <Link
           to="/"
-          className="inline-flex items-center justify-center px-6 py-3 font-display uppercase tracking-widest text-sm hard-shadow"
-          style={{ background: "var(--color-globo)", color: "var(--color-arena)" }}
+          className="inline-flex items-center justify-center px-6 py-3 font-display uppercase tracking-widest text-sm hard-shadow bg-rojo text-white"
         >
           Volver al inicio
         </Link>

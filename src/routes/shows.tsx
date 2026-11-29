@@ -143,7 +143,7 @@ function ShowsPage() {
         <section className="px-6 py-24 bg-background border-t border-white/5">
           <div className="mx-auto max-w-4xl">
             <div className="flex items-center gap-4 mb-12">
-              <h2 className="font-display text-sm uppercase tracking-[0.4em] text-white/40 whitespace-nowrap">
+              <h2 className="font-display text-sm uppercase tracking-[0.4em] text-white/60 whitespace-nowrap">
                 Shows pasados
               </h2>
               <div className="h-[1px] flex-1 bg-white/10"></div>
@@ -152,11 +152,11 @@ function ShowsPage() {
               {past.map((s: Show) => (
                 <li
                   key={s.id}
-                  className="grid grid-cols-[120px_1fr] gap-6 py-4 font-display border-b border-white/5 text-white/40 hover:text-white transition-colors group"
+                  className="grid grid-cols-[120px_1fr] gap-6 py-4 font-display border-b border-white/5 text-white/60 hover:text-white transition-colors group"
                 >
-                  <span className="text-sm tabular-nums opacity-50 group-hover:text-accent transition-colors">{s.show_date}</span>
+                  <span className="text-sm tabular-nums opacity-80 group-hover:text-accent transition-colors">{s.show_date}</span>
                   <span className="text-lg">
-                    {s.city} <span className="mx-2 text-white/10">/</span> <span className="opacity-60">{s.venue}</span>
+                    {s.city} <span className="mx-2 text-white/10">/</span> <span className="opacity-80">{s.venue}</span>
                   </span>
                 </li>
               ))}

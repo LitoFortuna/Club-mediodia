@@ -13,7 +13,7 @@ export function ProductCard({ product }: { product: Product }) {
       : null;
 
   return (
-    <div className="group flex flex-col border border-white/10 overflow-hidden bg-zinc-950 transition-all hover:border-orange/40">
+    <div className="group flex flex-col border border-white/10 overflow-hidden bg-zinc-950 transition-[color,background-color,border-color,opacity,transform,filter] hover:border-orange/40">
       <div className="relative w-full aspect-square overflow-hidden bg-white/5">
         {image ? (
           <picture>
@@ -51,7 +51,7 @@ export function ProductCard({ product }: { product: Product }) {
           </span>
 
           {product.sold_out ? (
-            <span className="font-display uppercase tracking-widest text-xs text-white/40">
+            <span className="font-display uppercase tracking-widest text-xs text-white/60">
               Agotado
             </span>
           ) : product.buy_url ? (
@@ -59,12 +59,12 @@ export function ProductCard({ product }: { product: Product }) {
               href={product.buy_url}
               target="_blank"
               rel="noreferrer"
-              className="px-5 py-3 bg-orange text-black font-display font-bold uppercase tracking-widest text-xs transition-all hover:bg-white hover:scale-105 active:scale-95"
+              className="px-5 py-3 bg-orange text-white hover:text-black font-display font-bold uppercase tracking-widest text-xs transition-[color,background-color,border-color,opacity,transform,filter] hover:bg-white hover:scale-105 active:scale-95"
             >
               Comprar
             </a>
           ) : (
-            <span className="font-display uppercase tracking-widest text-xs text-white/40">
+            <span className="font-display uppercase tracking-widest text-xs text-white/60">
               Próximamente
             </span>
           )}

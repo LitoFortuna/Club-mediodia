@@ -31,8 +31,6 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     { label: "Deezer", url: "https://www.deezer.com/album/966629901" },
     { label: "Tidal", url: "https://tidal.com/artist/78353738" },
     { label: "iHeartRadio", url: "https://www.iheart.com/artist/id-50487368/albums/id-396201091" },
-    { label: "Apple Music", url: "https://music.apple.com" },
-    { label: "Bandcamp", url: "https://bandcamp.com" },
   ],
   youtube_video_url: "https://youtu.be/KOLy_CiVJJE?list=PLSMCWp0cxjKQ",
   updated_at: "",

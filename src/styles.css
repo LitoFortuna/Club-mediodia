@@ -127,7 +127,23 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    color-scheme: dark;
+    /* la cabecera es sticky: que el foco y los anclas no queden tapados por ella */
+    scroll-padding-top: 5rem;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -143,6 +159,7 @@
     letter-spacing: -0.05em;
     font-weight: 800;
     text-transform: uppercase;
+    text-wrap: balance;
   }
 }
 
@@ -238,4 +255,20 @@
   to { opacity: 1; transform: translateY(0); }
 }
 .mediodia-enter { animation: mediodia-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Quien pide menos movimiento: sin grano animado, sin entradas ni transiciones largas */
+@media (prefers-reduced-motion: reduce) {
+  .grain-overlay {
+    animation: none;
+  }
+  .mediodia-enter {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
 

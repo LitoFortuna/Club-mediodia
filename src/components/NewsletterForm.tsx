@@ -37,23 +37,27 @@ export function NewsletterForm() {
       />
       <input
         type="email"
+        name="email"
+        autoComplete="email"
+        aria-label="Email"
         required
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="tu@email.com"
-        className="flex-1 px-4 py-3 bg-black/40 border-2 border-white/10 focus:border-orange focus:outline-none font-body text-base text-white transition-all placeholder:text-gray-600"
+        className="flex-1 px-4 py-3 bg-black/40 border-2 border-white/10 focus:border-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white font-body text-base text-white transition-[color,background-color,border-color,opacity,transform,filter] placeholder:text-gray-500"
         disabled={status === "loading"}
       />
       <button
         type="submit"
         disabled={status === "loading"}
-        className="px-8 py-3 bg-orange text-black font-display font-bold uppercase tracking-widest text-sm transition-all hover:bg-white active:scale-95 disabled:opacity-50"
+        className="px-8 py-3 bg-orange text-white hover:text-black font-display font-bold uppercase tracking-widest text-sm transition-[color,background-color,border-color,opacity,transform,filter] hover:bg-white active:scale-95 disabled:opacity-50"
       >
         {status === "loading" ? "..." : "Suscribir"}
       </button>
       {message && (
         <p
-          className={`sm:absolute sm:mt-16 text-sm font-display uppercase tracking-widest w-full ${status === "ok" ? "text-white" : "text-orange"}`}
+          role={status === "error" ? "alert" : "status"}
+          className={`sm:absolute sm:mt-16 text-sm font-display uppercase tracking-widest w-full ${status === "ok" ? "text-black" : "text-red-900"}`}
         >
           {message}
         </p>

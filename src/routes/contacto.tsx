@@ -63,14 +63,14 @@ function ContactoPage() {
             </div>
 
             <div>
-              <p className="font-display uppercase tracking-widest text-[10px] mb-6 text-white/40">
+              <p className="font-display uppercase tracking-widest text-[10px] mb-6 text-white/60">
                 Redes
               </p>
               <div className="flex gap-6">
                 {[
                   { icon: Instagram, label: "Instagram", url: "https://www.instagram.com/club.mediodia/" },
                   { icon: Youtube, label: "YouTube", url: "https://www.youtube.com/channel/UCobKsproqA8miDdGqqVNwRA" },
-                  { icon: Music2, label: "Spotify", url: "https://open.spotify.com/artist/573822769419" },
+                  { icon: Music2, label: "Spotify", url: "https://open.spotify.com/artist/5IKy6xHkbp2hEXmawT50Hj" },
                 ].map((social) => (
                   <a
                     key={social.label}
@@ -78,7 +78,7 @@ function ContactoPage() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={social.label}
-                    className="p-3 border border-white/10 text-white/60 hover:text-arena hover:border-arena transition-all"
+                    className="p-3 border border-white/10 text-white/60 hover:text-arena hover:border-arena transition-[color,background-color,border-color,opacity,transform,filter]"
                   >
                     <social.icon size={24} />
                   </a>
@@ -89,7 +89,7 @@ function ContactoPage() {
             <div className="pt-8">
               <div className="p-6 border-l-2 border-arena bg-arena/5">
                 <p className="font-body text-sm text-white/60 italic">
-                  "El mediodía es el único momento donde la sombra no nos puede engañar."
+                  «El mediodía es el único momento donde la sombra no nos puede engañar.»
                 </p>
               </div>
             </div>

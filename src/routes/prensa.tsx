@@ -77,27 +77,27 @@ function PrensaPage() {
             </h2>
             <dl className="space-y-4 font-body text-sm">
               <div className="flex justify-between border-b border-white/5 pb-3">
-                <dt className="text-gray-500">Nombre</dt>
+                <dt className="text-gray-400">Nombre</dt>
                 <dd className="text-white">{BAND.name}</dd>
               </div>
               <div className="flex justify-between border-b border-white/5 pb-3">
-                <dt className="text-gray-500">Origen</dt>
+                <dt className="text-gray-400">Origen</dt>
                 <dd className="text-white">{BAND.foundingLocation}</dd>
               </div>
               <div className="flex justify-between border-b border-white/5 pb-3">
-                <dt className="text-gray-500">Género</dt>
+                <dt className="text-gray-400">Género</dt>
                 <dd className="text-white">{BAND.genre.join(", ")}</dd>
               </div>
               <div className="flex justify-between border-b border-white/5 pb-3">
-                <dt className="text-gray-500">Formación</dt>
+                <dt className="text-gray-400">Formación</dt>
                 <dd className="text-white text-right">Trío</dd>
               </div>
               <div className="flex justify-between border-b border-white/5 pb-3">
-                <dt className="text-gray-500">Álbum</dt>
+                <dt className="text-gray-400">Álbum</dt>
                 <dd className="text-white text-right">«{ALBUM.name}»</dd>
               </div>
               <div className="flex justify-between pb-3">
-                <dt className="text-gray-500">Lanzamiento</dt>
+                <dt className="text-gray-400">Lanzamiento</dt>
                 <dd className="text-white">1 de mayo de 2026</dd>
               </div>
             </dl>
@@ -111,7 +111,7 @@ function PrensaPage() {
               {content.members.map((m) => (
                 <li key={m.name} className="border-b border-white/5 pb-3">
                   <p className="text-white font-semibold">{m.name}</p>
-                  <p className="text-gray-500">{m.role}</p>
+                  <p className="text-gray-400">{m.role}</p>
                 </li>
               ))}
             </ul>
@@ -151,7 +151,7 @@ function PrensaPage() {
                   <p className="font-display font-bold uppercase tracking-tight text-white group-hover:text-menta transition-colors">
                     {d.label}
                   </p>
-                  <p className="text-xs text-gray-500 mt-1">{d.meta}</p>
+                  <p className="text-xs text-gray-400 mt-1">{d.meta}</p>
                 </div>
                 <Download className="shrink-0 text-gray-600 group-hover:text-menta transition-colors" size={20} />
               </a>
@@ -173,7 +173,7 @@ function PrensaPage() {
                 href={url}
                 target="_blank"
                 rel="noreferrer"
-                className="px-6 py-3 font-display uppercase tracking-widest text-[10px] border border-white/10 text-white/60 hover:border-menta hover:text-menta transition-all"
+                className="px-6 py-3 font-display uppercase tracking-widest text-[10px] border border-white/10 text-white/60 hover:border-menta hover:text-menta transition-[color,background-color,border-color,opacity,transform,filter]"
               >
                 {new URL(url).hostname.replace("www.", "")}
               </a>
@@ -198,7 +198,7 @@ function PrensaPage() {
           </p>
           <a
             href="mailto:info@clubmediodia.es?subject=Prensa%20/%20Booking"
-            className="inline-block px-10 py-4 bg-menta text-black font-display font-bold uppercase tracking-widest text-sm transition-all hover:bg-white hover:scale-105"
+            className="inline-block px-10 py-4 bg-menta text-black font-display font-bold uppercase tracking-widest text-sm transition-[color,background-color,border-color,opacity,transform,filter] hover:bg-white hover:scale-105"
           >
             info@clubmediodia.es
           </a>

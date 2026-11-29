@@ -4,12 +4,28 @@ import albumCover from "@/assets/CM_portada.jpg";
 import albumCoverWebp from "@/assets/CM_portada.webp";
 import gallery1 from "@/assets/CM_header.jpg";
 import gallery1Webp from "@/assets/CM_header.webp";
+import liveVoz from "@/assets/CM_live_voz.jpg";
+import liveVozWebp from "@/assets/CM_live_voz.webp";
+import liveBateria from "@/assets/CM_live_bateria.jpg";
+import liveBateriaWebp from "@/assets/CM_live_bateria.webp";
+import liveBajo from "@/assets/CM_live_bajo.jpg";
+import liveBajoWebp from "@/assets/CM_live_bajo.webp";
 import { useState } from "react";
 import { musicAlbumLd } from "@/lib/band";
 import { TRACKS as tracklist } from "@/lib/tracks";
 import { Pic } from "@/components/Pic";
 import { getPublicSiteContent } from "@/api/content.functions";
 import { youtubeEmbedUrl } from "@/lib/youtube";
+
+// Descarta enlaces que solo apuntan a la portada de la plataforma (sin ruta propia)
+function hasSpecificUrl(l: { url: string }): boolean {
+  try {
+    const u = new URL(l.url);
+    return u.pathname.length > 1 || u.search.length > 1;
+  } catch {
+    return false;
+  }
+}
 
 export const Route = createFileRoute("/musica")({
   loader: () => getPublicSiteContent(),
@@ -19,7 +35,7 @@ export const Route = createFileRoute("/musica")({
       {
         name: "description",
         content:
-          "Escucha 'Un globo en la terraza' de Club Mediodía. Disponible en Spotify, Bandcamp y YouTube.",
+          "Escucha 'Un globo en la terraza' de Club Mediodía. Disponible en Spotify, YouTube Music, Amazon Music, Deezer y Tidal.",
       },
       { property: "og:title", content: "Música — Club Mediodía" },
       {
@@ -65,7 +81,7 @@ function MusicaPage() {
               UN GLOBO<br />
               <span className="text-rojo">EN LA TERRAZA</span>
             </h1>
-            <div className="mt-8 space-y-2 font-body text-sm uppercase tracking-widest text-white/40">
+            <div className="mt-8 space-y-2 font-body text-sm uppercase tracking-widest text-white/60">
               <p>Producido por <span className="text-white/70">Daniel O'Connell</span> (O'Connell Mastering)</p>
               <p>Grabado en <span className="text-white/70">El Patio Estudio</span> (Barcelona)</p>
             </div>
@@ -91,17 +107,17 @@ function MusicaPage() {
                 <li
                   key={t.n}
                   onClick={() => setSelectedTrack(index)}
-                  className={`grid grid-cols-[40px_1fr_auto] items-center gap-4 py-6 font-display group border-b border-white/5 cursor-pointer transition-all ${
+                  className={`grid grid-cols-[40px_1fr_auto] items-center gap-4 py-6 font-display group border-b border-white/5 cursor-pointer transition-[color,background-color,border-color,opacity,transform,filter] ${
                     selectedTrack === index ? "border-cielo/60 bg-white/5" : "hover:border-white/20"
                   }`}
                 >
-                  <span className={`text-sm transition-colors ${selectedTrack === index ? "text-cielo" : "text-white/30 group-hover:text-white/60"}`}>
+                  <span className={`text-sm transition-colors ${selectedTrack === index ? "text-cielo" : "text-white/60 group-hover:text-white"}`}>
                     {t.n}
                   </span>
-                  <span className={`text-xl md:text-2xl font-bold transition-all ${selectedTrack === index ? "text-white translate-x-2" : "text-white/60 group-hover:text-white group-hover:translate-x-1"}`}>
+                  <span className={`text-xl md:text-2xl font-bold transition-[color,background-color,border-color,opacity,transform,filter] ${selectedTrack === index ? "text-white translate-x-2" : "text-white/60 group-hover:text-white group-hover:translate-x-1"}`}>
                     {t.title}
                   </span>
-                  <span className="text-sm text-white/20 tabular-nums group-hover:text-white/40">{t.duration}</span>
+                  <span className="text-sm text-white/50 tabular-nums group-hover:text-white/70">{t.duration}</span>
                 </li>
               ))}
             </ul>
@@ -109,7 +125,7 @@ function MusicaPage() {
 
           <div className="lg:sticky lg:top-32 min-h-[400px]">
              <div className="flex items-baseline gap-4 mb-12">
-              <h2 className="font-display text-sm uppercase tracking-[0.4em] text-white/40">
+              <h2 className="font-display text-sm uppercase tracking-[0.4em] text-white/60">
                 Letras
               </h2>
               <div className="h-[1px] flex-1 bg-white/10"></div>
@@ -161,7 +177,7 @@ function MusicaPage() {
                 height="380"
                 frameBorder="0"
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                className="grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-500"
+                className="grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-[color,background-color,border-color,opacity,transform,filter] duration-500"
                 loading="lazy"
               />
             </div>
@@ -173,14 +189,14 @@ function MusicaPage() {
                 <iframe
                   title="YouTube"
                   src={youtubeEmbedUrl(content.youtube_video_url)}
-                  className="w-full h-full grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-500"
+                  className="w-full h-full grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-[color,background-color,border-color,opacity,transform,filter] duration-500"
                   frameBorder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   loading="lazy"
                 />
               </div>
               <div className="mt-8 p-4 border border-white/5 bg-white/2">
-                <p className="font-body text-xs text-white/40 text-center italic">
+                <p className="font-body text-xs text-white/60 text-center italic">
                   Club Mediodía | Aftermovie
                 </p>
               </div>
@@ -188,13 +204,13 @@ function MusicaPage() {
           </div>
 
           <div className="mt-16 flex flex-wrap gap-4 justify-center">
-            {content.streaming_links.map((p) => (
+            {content.streaming_links.filter(hasSpecificUrl).map((p) => (
               <a
                 key={p.label}
                 href={p.url}
                 target="_blank"
                 rel="noreferrer"
-                className="px-8 py-3 font-display uppercase tracking-widest text-[10px] border border-white/10 text-white/60 hover:border-accent hover:text-accent hover:bg-accent/5 transition-all"
+                className="px-8 py-3 font-display uppercase tracking-widest text-[10px] border border-white/10 text-white/60 hover:border-accent hover:text-accent hover:bg-accent/5 transition-[color,background-color,border-color,opacity,transform,filter]"
               >
                 {p.label}
               </a>
@@ -219,7 +235,7 @@ function MusicaPage() {
               width={1280}
               height={1024}
               wrapperClassName="overflow-hidden border border-white/10 block"
-              className="w-full grayscale hover:grayscale-0 transition-all duration-1000 object-cover h-full scale-105 hover:scale-100"
+              className="w-full grayscale hover:grayscale-0 transition-[color,background-color,border-color,opacity,transform,filter] duration-1000 object-cover h-full scale-105 hover:scale-100"
             />
             <Pic
               jpg={albumCover}
@@ -229,8 +245,27 @@ function MusicaPage() {
               width={1024}
               height={1024}
               wrapperClassName="overflow-hidden border border-white/10 block"
-              className="w-full grayscale hover:grayscale-0 transition-all duration-1000 object-cover h-full scale-105 hover:scale-100"
+              className="w-full grayscale hover:grayscale-0 transition-[color,background-color,border-color,opacity,transform,filter] duration-1000 object-cover h-full scale-105 hover:scale-100"
             />
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+            {[
+              { jpg: liveVoz, webp: liveVozWebp, alt: "Adriel Achaval cantando en directo" },
+              { jpg: liveBateria, webp: liveBateriaWebp, alt: "Marco Mazzotta a la batería en directo" },
+              { jpg: liveBajo, webp: liveBajoWebp, alt: "Mauri Armora Basanta al bajo en directo" },
+            ].map((p) => (
+              <Pic
+                key={p.alt}
+                jpg={p.jpg}
+                webp={p.webp}
+                alt={p.alt}
+                loading="lazy"
+                width={1536}
+                height={1024}
+                wrapperClassName="overflow-hidden border border-white/10 block aspect-[3/2]"
+                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-[filter,transform] duration-1000 scale-105 hover:scale-100"
+              />
+            ))}
           </div>
         </div>
       </section>

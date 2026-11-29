@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Club Mediodía — Press Kit / EPK 2026</title>
+<link rel="stylesheet" href="presskit.css">
+<style>
+  .cover { background: var(--tinta); color: var(--papel); }
+  .cover .photo { position: absolute; inset: 0 0 95mm 0; background: url("../public/press/club-mediodia-foto-banda.jpg") center 30%/cover; }
+  .cover .bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 95mm; padding: 14mm 18mm; }
+  .cover .bottom img { height: 24mm; }
+  .cover .bottom .kicker { color: var(--arena); margin-top: 9mm; }
+  .cover .bottom p { font-family: var(--display); font-size: 15pt; margin-top: 2mm; letter-spacing: -.01em; }
+  .cover .stripe { position: absolute; left: 0; right: 0; bottom: 95mm; height: 3mm; background: var(--rojo); }
+
+  h2 { font-size: 24pt; margin: 3mm 0 8mm; }
+  .two { display: grid; grid-template-columns: 1fr 62mm; gap: 12mm; }
+  .bio p { margin-bottom: 4mm; font-size: 10.3pt; }
+  .bio p.big { font-family: var(--display); font-size: 14pt; line-height: 1.3; letter-spacing: -.01em; }
+  dl.fact div { border-bottom: 1px solid #0002; padding: 2.4mm 0; }
+  dl.fact dt { font-size: 7pt; text-transform: uppercase; letter-spacing: .2em; color: var(--gris); font-family: var(--display); }
+  dl.fact dd { font-weight: 600; font-size: 10pt; }
+  .members { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 10mm; }
+  .members div { background: var(--cielo); padding: 4mm; }
+  .members b { font-family: var(--display); font-size: 11pt; display: block; line-height: 1.15; }
+  .members span { font-size: 8.5pt; }
+
+  .album { display: grid; grid-template-columns: 72mm 1fr; gap: 10mm; }
+  .album img { width: 100%; display: block; }
+  ol.tracks { list-style: none; counter-reset: t; margin-top: 3mm; }
+  ol.tracks li { display: flex; justify-content: space-between; border-bottom: 1px solid #0002; padding: 2mm 0; font-size: 10pt; }
+  ol.tracks li::before { counter-increment: t; content: "0" counter(t); font-family: var(--display); color: var(--rojo); font-weight: 700; width: 9mm; }
+  ol.tracks li span:first-child { flex: 1; font-weight: 500; }
+  ol.tracks li span:last-child { color: var(--gris); font-variant-numeric: tabular-nums; }
+  .credits { margin-top: 9mm; background: var(--arena); padding: 5mm; font-size: 9pt; }
+  .credits b { font-family: var(--display); text-transform: uppercase; letter-spacing: .2em; font-size: 7.5pt; display: block; margin-bottom: 1.5mm; }
+
+  .live { background: var(--tinta); color: var(--papel); }
+  .live h2 { color: var(--papel); }
+  .next { display: block; }
+  .next .date { font-family: var(--display); font-weight: 700; font-size: 90pt; line-height: .95; color: var(--rojo); letter-spacing: -.03em; }
+  .next p { margin-top: 4mm; font-size: 12pt; max-width: 130mm; }
+  .next img { width: 100%; display: block; }
+  .past { margin-top: 12mm; }
+  .past h3 { font-size: 8pt; text-transform: uppercase; letter-spacing: .25em; color: var(--arena); margin-bottom: 3mm; }
+  .past li { list-style: none; display: flex; gap: 6mm; border-top: 1px solid #fff3; padding: 2.5mm 0; font-size: 10pt; }
+  .past li b { width: 34mm; font-family: var(--display); }
+
+  .assets { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .asset { border: 1.5px solid var(--tinta); padding: 4mm; font-size: 8.5pt; }
+  .asset .thumb { height: 38mm; background-size: cover; background-position: center; margin-bottom: 3mm; display: flex; align-items: center; justify-content: center; }
+  .asset b { display: block; font-family: var(--display); }
+  .links { margin-top: 9mm; display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 8mm; font-size: 9pt; }
+  .links div { border-bottom: 1px solid #0002; padding: 1.8mm 0; display: flex; justify-content: space-between; gap: 4mm; font-weight: 600; white-space: nowrap; }
+  .links span { font-weight: 400; font-size: 7.5pt; overflow: hidden; text-overflow: ellipsis; }
+  .links span { color: var(--gris); }
+  .contact { margin-top: 10mm; background: var(--rojo); color: #fff; padding: 7mm; display: flex; justify-content: space-between; align-items: center; }
+  .contact h3 { font-size: 16pt; }
+  .contact p { font-size: 9.5pt; text-align: right; }
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="page cover">
+  <div class="photo"></div>
+  <div class="stripe"></div>
+  <div class="bottom">
+    <img src="../public/press/club-mediodia-logo-positivo.png" alt="Club Mediodía">
+    <p class="kicker">Press Kit · EPK 2026</p>
+    <p>Psicodelia doméstica desde Barcelona.</p>
+  </div>
+</section>
+
+<!-- 2 · BIO -->
+<section class="page pad">
+  <p class="kicker">Biografía</p>
+  <h2>Un estado mental<br>con vistas a la terraza.</h2>
+  <div class="two">
+    <div class="bio">
+      <p class="big">Club Mediodía es un trío de Barcelona que explora la psicodelia doméstica: canciones que viven en el espacio entre el recuerdo y la distorsión.</p>
+      <p>Club Mediodía no es solo una banda; es un estado mental. Nacidos en la penumbra de una terraza calurosa, el trío barcelonés busca capturar el sonido de lo que se olvida.</p>
+      <p>Su álbum debut, «Un globo en la terraza» (1 de mayo de 2026), retrata la vida cotidiana atravesada por estados mentales cambiantes: recuerdos, ansiedad, nostalgia, deseo. Momentos comunes que, vistos desde dentro, se vuelven extraños, intensos o ligeramente irreales.</p>
+      <p>Grabado en El Patio Estudio (Barcelona) y producido por Daniel O'Connell (O'Connell Mastering), el disco reúne ocho canciones que van de la psicodelia doméstica a la memoria borrosa, siempre con un pie en la terraza y otro en el mediodía mental.</p>
+      <p>En directo, la banda ha presentado el disco en Hangar 05 y DioBar, y cerrará 2026 con un concierto en el que tocará todas sus canciones, el 28 de noviembre en Paral·lel 62.</p>
+    </div>
+    <dl class="fact">
+      <div><dt>Nombre</dt><dd>Club Mediodía</dd></div>
+      <div><dt>Origen</dt><dd>Barcelona, España</dd></div>
+      <div><dt>Género</dt><dd>Indie · Pop psicodélico</dd></div>
+      <div><dt>Formación</dt><dd>Trío</dd></div>
+      <div><dt>Álbum debut</dt><dd>«Un globo en la terraza»</dd></div>
+      <div><dt>Lanzamiento</dt><dd>1 de mayo de 2026</dd></div>
+      <div><dt>Web</dt><dd>clubmediodia.es</dd></div>
+    </dl>
+  </div>
+  <div class="members">
+    <div><b>Adriel Achaval</b><span>Voz y guitarra</span></div>
+    <div><b>Marco Mazzotta</b><span>Batería y coros</span></div>
+    <div><b>Mauri Armora Basanta</b><span>Bajo y coros</span></div>
+  </div>
+  <div class="foot"><span>Club Mediodía · EPK 2026</span><span>02</span></div>
+</section>
+
+<!-- 3 · ÁLBUM -->
+<section class="page pad">
+  <p class="kicker">Discografía</p>
+  <h2>Un globo en la terraza</h2>
+  <div class="album">
+    <div>
+      <img src="../public/press/club-mediodia-portada-album.jpg" alt="Portada de Un globo en la terraza">
+      <div class="credits">
+        <b>Créditos</b>
+        Grabado en El Patio Estudio, Barcelona.<br>
+        Producción y mastering: Daniel O'Connell (O'Connell Mastering).<br>
+        Publicado el 1 de mayo de 2026.
+      </div>
+    </div>
+    <div>
+      <p class="muted">Álbum debut · 8 canciones · 28 min</p>
+      <ol class="tracks">
+        <li><span>Domingo</span><span>4:10</span></li>
+        <li><span>Aquí y Ahora (Amigo)</span><span>3:06</span></li>
+        <li><span>Tirito</span><span>2:46</span></li>
+        <li><span>Perdido</span><span>3:04</span></li>
+        <li><span>Las Mañanas</span><span>3:44</span></li>
+        <li><span>Mundial '94</span><span>4:29</span></li>
+        <li><span>Rimpiangere</span><span>3:21</span></li>
+        <li><span>Versiones</span><span>3:11</span></li>
+      </ol>
+      <p style="margin-top:6mm;font-size:9pt" class="muted">Letras completas en clubmediodia.es/musica</p>
+    </div>
+  </div>
+  <div class="foot"><span>Club Mediodía · EPK 2026</span><span>03</span></div>
+</section>
+
+<!-- 4 · DIRECTO -->
+<section class="page pad live">
+  <p class="kicker" style="color:var(--arena)">En directo</p>
+  <h2>Próximo concierto</h2>
+  <div class="next">
+    <div>
+      <div class="date">28<br>NOV</div>
+      <p><b>Club Mediodía — Todas nuestras canciones</b></p>
+      <p>Un show especial en el que tocarán todas sus canciones, de la primera a la última, para despedir 2026.</p>
+      <p><b>Paral·lel 62</b> · Av. del Paral·lel, 62, Barcelona<br>Puertas 20:00 · Concierto 20:30<br>Entrada general 15 € · Mayores de 18 años</p>
+      <p style="color:var(--arena)">Entradas: dice.fm · clubmediodia.es/entradas</p>
+    </div>
+  </div>
+  <div class="past">
+    <h3>Conciertos anteriores</h3>
+    <ul>
+      <li><b>11 sep 2026</b><span>Hangar 05, Barcelona — presentación del álbum</span></li>
+      <li><b>22 oct 2026</b><span>DioBar, Barcelona</span></li>
+    </ul>
+  </div>
+  <div class="foot" style="color:#fffa"><span>Club Mediodía · EPK 2026</span><span>04</span></div>
+</section>
+
+<!-- 5 · MATERIAL + CONTACTO -->
+<section class="page pad">
+  <p class="kicker">Material y contacto</p>
+  <h2>Todo lo que necesitas.</h2>
+  <div class="assets">
+    <div class="asset"><div class="thumb" style="background-image:url('../public/press/club-mediodia-foto-banda.jpg')"></div><b>Foto de banda</b>JPG · alta resolución</div>
+    <div class="asset"><div class="thumb" style="background-image:url('../public/press/club-mediodia-portada-album.jpg')"></div><b>Portada del álbum</b>JPG · alta resolución</div>
+    <div class="asset"><div class="thumb" style="background:#fff"><img src="../public/press/club-mediodia-logo-negativo.png" style="width:70%"></div><b>Logo, fondo claro</b>PNG · transparente</div>
+    <div class="asset"><div class="thumb" style="background:var(--tinta)"><img src="../public/press/club-mediodia-logo-positivo.png" style="width:70%"></div><b>Logo, fondo oscuro</b>PNG · transparente</div>
+  </div>
+  <p style="margin-top:4mm;font-size:9pt" class="muted">Descarga: clubmediodia.es/prensa</p>
+
+  <div class="links">
+    <div>Spotify<span>open.spotify.com</span></div>
+    <div>Instagram<span>@club.mediodia</span></div>
+    <div>YouTube<span>youtube.com</span></div>
+    <div>Amazon Music<span>music.amazon.es</span></div>
+    <div>Deezer<span>deezer.com</span></div>
+    <div>Tidal<span>tidal.com</span></div>
+  </div>
+
+  <div class="contact">
+    <h3>Prensa y booking</h3>
+    <p>info@clubmediodia.es<br>clubmediodia.es</p>
+  </div>
+  <div class="foot"><span>Club Mediodía · EPK 2026</span><span>05</span></div>
+</section>
+</body>
+</html>

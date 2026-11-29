@@ -3,6 +3,12 @@ import headerImg from "@/assets/CM_header.jpg";
 import headerImgWebp from "@/assets/CM_header.webp";
 import stickerImg from "@/assets/CM_logo_sticker_blackwhite.png";
 import symbolImg from "@/assets/CM_simbolo-negativo.png";
+import liveVoz from "@/assets/CM_live_voz.jpg";
+import liveVozWebp from "@/assets/CM_live_voz.webp";
+import liveBateria from "@/assets/CM_live_bateria.jpg";
+import liveBateriaWebp from "@/assets/CM_live_bateria.webp";
+import liveBajo from "@/assets/CM_live_bajo.jpg";
+import liveBajoWebp from "@/assets/CM_live_bajo.webp";
 import { Pic } from "@/components/Pic";
 
 export const Route = createFileRoute("/el-club")({
@@ -29,7 +35,7 @@ function ElClubPage() {
           webp={headerImgWebp}
           alt="Club Mediodía"
           fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover opacity-60 grayscale hover:grayscale-0 transition-all duration-1000"
+          className="absolute inset-0 w-full h-full object-cover opacity-60 grayscale hover:grayscale-0 transition-[color,background-color,border-color,opacity,transform,filter] duration-1000"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
         
@@ -111,7 +117,7 @@ function ElClubPage() {
               <p className="font-display text-xs uppercase tracking-widest text-menta font-bold">03 · Memoria Imperfecta</p>
               <h3 className="font-display text-2xl font-bold uppercase">Filtro de distorsión</h3>
               <p className="font-body text-sm text-gray-400 leading-relaxed">
-                La memoria como filtro que altera, erosiona y distorsiona. Las canciones hablan de recuerdos que cambian: "miles de versiones de qué nos dijimos", "memoria borrosa al mediodía".
+                La memoria como filtro que altera, erosiona y distorsiona. Las canciones hablan de recuerdos que cambian: «miles de versiones de qué nos dijimos», «memoria borrosa al mediodía».
               </p>
             </div>
           </div>
@@ -126,22 +132,32 @@ function ElClubPage() {
               LOS <br />
               <span className="text-menta">MIEMBROS</span>
             </h2>
-            <p className="font-display uppercase tracking-widest text-sm text-gray-600 max-w-xs text-right">
+            <p className="font-display uppercase tracking-widest text-sm text-gray-400 max-w-xs text-right">
               Identidades borrosas, <br />sonido definido.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-12">
             {[
-              { name: "Adriel Achaval", role: "Voz, guitarra y coros", desc: "El arquitecto del mediodía mental." },
-              { name: "Marco Mazzotta", role: "Batería, coros y arreglos", desc: "Ritmos que habitan en la penumbra." },
-              { name: "Mauri Armora Basanta", role: "Bajo, coros y arreglos", desc: "El pulso constante de la terraza." }
+              { name: "Adriel Achaval", role: "Voz, guitarra y coros", desc: "El arquitecto del mediodía mental.", jpg: liveVoz, webp: liveVozWebp },
+              { name: "Marco Mazzotta", role: "Batería, coros y arreglos", desc: "Ritmos que habitan en la penumbra.", jpg: liveBateria, webp: liveBateriaWebp },
+              { name: "Mauri Armora Basanta", role: "Bajo, coros y arreglos", desc: "El pulso constante de la terraza.", jpg: liveBajo, webp: liveBajoWebp }
             ].map((m, i) => (
               <div key={i} className="group border-l border-white/10 pl-8 py-4 hover:border-menta transition-colors">
+                <Pic
+                  jpg={m.jpg}
+                  webp={m.webp}
+                  alt={`${m.name} en directo con Club Mediodía`}
+                  loading="lazy"
+                  width={1536}
+                  height={1024}
+                  wrapperClassName="block overflow-hidden border border-white/10 mb-8 aspect-[4/5]"
+                  className="w-full h-full object-cover object-[70%_50%] grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-[filter,transform] duration-1000"
+                />
                 <p className="text-menta font-display font-bold text-xs uppercase tracking-widest mb-4">0{i+1}</p>
                 <h3 className="font-display text-3xl font-black uppercase tracking-tight mb-2 group-hover:text-menta transition-colors">{m.name}</h3>
-                <p className="font-display text-xs uppercase tracking-[0.2em] text-white/40 mb-6">{m.role}</p>
-                <p className="text-gray-500 font-body">{m.desc}</p>
+                <p className="font-display text-xs uppercase tracking-[0.2em] text-white/60 mb-6">{m.role}</p>
+                <p className="text-gray-400 font-body">{m.desc}</p>
               </div>
             ))}
           </div>
@@ -161,7 +177,7 @@ function ElClubPage() {
           </h2>
           <Link
             to="/contacto"
-            className="inline-block px-12 py-5 bg-orange text-black font-display font-bold uppercase tracking-widest text-sm transition-all hover:bg-white hover:scale-105"
+            className="inline-block px-12 py-5 bg-orange text-white hover:text-black font-display font-bold uppercase tracking-widest text-sm transition-[color,background-color,border-color,opacity,transform,filter] hover:bg-white hover:scale-105"
           >
             Únete al club
           </Link>

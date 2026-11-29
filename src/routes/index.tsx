@@ -49,7 +49,7 @@ export const Route = createFileRoute("/")({
   loader: () => getNextShow(),
   component: Index,
   errorComponent: ({ error }) => (
-    <div className="px-6 py-24 text-center" style={{ color: "var(--color-teal)" }}>
+    <div className="px-6 py-24 text-center text-menta">
       <p>{error instanceof Error ? error.message : "No se pudo cargar."}</p>
     </div>
   ),
@@ -61,9 +61,9 @@ function Index() {
   return (
     <div className="bg-black text-white selection:bg-orange selection:text-black">
       {/* HERO SECTION */}
-      <section className="relative min-h-screen flex flex-col md:flex-row items-center justify-center overflow-hidden smoke-gradient px-6 py-20">
+      <section className="relative min-h-svh flex flex-col md:flex-row items-center justify-center overflow-hidden smoke-gradient px-6 py-20">
         {/* Vertical Decoration Text */}
-        <div className="absolute left-6 top-1/2 -translate-y-1/2 hidden lg:block">
+        <div className="absolute left-6 top-1/2 -translate-y-1/2 hidden 2xl:block">
           <p className="text-vertical text-6xl font-display font-black opacity-10 tracking-tighter uppercase select-none">
             Club Mediodía · Club Mediodía · Club Mediodía
           </p>
@@ -84,13 +84,13 @@ function Index() {
             <div className="flex flex-wrap gap-6">
               <Link
                 to="/musica"
-                className="px-10 py-4 bg-orange text-black font-display font-bold uppercase tracking-widest text-sm transition-all hover:bg-white hover:scale-105 active:scale-95"
+                className="px-10 py-4 bg-orange text-white hover:text-black font-display font-bold uppercase tracking-widest text-sm transition-[color,background-color,border-color,opacity,transform,filter] hover:bg-white hover:scale-105 active:scale-95"
               >
                 Escuchar ahora
               </Link>
               <Link
                 to="/shows"
-                className="px-10 py-4 border border-white/20 font-display font-bold uppercase tracking-widest text-sm transition-all hover:bg-white hover:text-black"
+                className="px-10 py-4 border border-white/20 font-display font-bold uppercase tracking-widest text-sm transition-[color,background-color,border-color,opacity,transform,filter] hover:bg-white hover:text-black"
               >
                 Shows
               </Link>
@@ -172,7 +172,7 @@ function Index() {
               </h2>
               <div className="space-y-2 mb-12">
                 <p className="text-xl font-display font-bold uppercase">{show.venue}</p>
-                <p className="text-gray-500 font-display uppercase tracking-widest text-sm">{show.show_time ? `${show.show_time}H` : "HORARIO POR CONFIRMAR"}</p>
+                <p className="text-gray-400 font-display uppercase tracking-widest text-sm">{show.show_time ? `${show.show_time}H` : "HORARIO POR CONFIRMAR"}</p>
               </div>
               <div className="flex flex-wrap gap-4">
                 {show.ticket_url && !show.sold_out && (
@@ -180,14 +180,14 @@ function Index() {
                     href={show.ticket_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-block px-10 py-4 bg-orange text-black font-display font-bold uppercase tracking-widest text-sm transition-all hover:bg-white hover:scale-105 active:scale-95"
+                    className="inline-block px-10 py-4 bg-orange text-white hover:text-black font-display font-bold uppercase tracking-widest text-sm transition-[color,background-color,border-color,opacity,transform,filter] hover:bg-white hover:scale-105 active:scale-95"
                   >
                     Comprar entradas
                   </a>
                 )}
                 <Link
                   to="/shows"
-                  className="inline-block px-10 py-4 bg-white text-black font-display font-bold uppercase tracking-widest text-sm transition-all hover:bg-arena hover:text-black"
+                  className="inline-block px-10 py-4 bg-white text-black font-display font-bold uppercase tracking-widest text-sm transition-[color,background-color,border-color,opacity,transform,filter] hover:bg-arena hover:text-black"
                 >
                   Ver todas las fechas
                 </Link>

@@ -162,7 +162,7 @@ export function EntradasForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="px-10 py-4 bg-orange text-black font-display font-bold uppercase tracking-widest text-sm transition-all hover:bg-white hover:scale-105 active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
+          className="px-10 py-4 bg-orange text-black font-display font-bold uppercase tracking-widest text-sm transition-[color,background-color,border-color,opacity,transform,filter] hover:bg-white hover:scale-105 active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
         >
           {status === "loading" ? "Reservando…" : "Reservar entrada"}
         </button>

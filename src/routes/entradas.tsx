@@ -26,7 +26,10 @@ export const Route = createFileRoute("/entradas")({
         { name: "twitter:description", content: desc },
         { name: "twitter:image", content: poster },
       ],
-      links: [{ rel: "canonical", href: "https://clubmediodia.es/entradas" }],
+      links: [
+        { rel: "canonical", href: "https://clubmediodia.es/entradas" },
+        { rel: "preconnect", href: "https://dice-media.imgix.net" },
+      ],
       scripts: [{ type: "application/ld+json", children: featuredShowEventLd() }],
     };
   },
@@ -80,11 +83,11 @@ function EntradasPage() {
                 href={FEATURED_SHOW.ticketUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block px-8 py-4 bg-orange text-black font-display font-bold uppercase tracking-widest text-sm transition-all hover:bg-white hover:scale-105 active:scale-95"
+                className="inline-block px-8 py-4 bg-orange text-white hover:text-black font-display font-bold uppercase tracking-widest text-sm transition-[color,background-color,border-color,opacity,transform,filter] hover:bg-white hover:scale-105 active:scale-95"
               >
                 Comprar entradas
               </a>
-              <p className="mt-2 font-body text-xs text-white/30">
+              <p className="mt-2 font-body text-xs text-white/60">
                 Venta gestionada por {FEATURED_SHOW.ticketProvider}.
               </p>
             </div>

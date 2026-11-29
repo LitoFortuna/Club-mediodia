@@ -12,22 +12,21 @@ import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
+    <div className="flex min-h-svh items-center justify-center px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-display font-bold" style={{ color: "var(--color-globo)" }}>
+        <h1 className="text-7xl font-display font-bold text-rojo">
           404
         </h1>
         <h2 className="mt-4 text-xl font-display font-semibold">
           La memoria no llega tan lejos
         </h2>
-        <p className="mt-2 text-sm opacity-70" style={{ color: "var(--color-teal)" }}>
+        <p className="mt-2 text-sm text-menta">
           La página que buscas no existe o se borró con la luz del mediodía.
         </p>
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center px-6 py-3 font-display uppercase tracking-widest text-sm hard-shadow"
-            style={{ background: "var(--color-globo)", color: "var(--color-arena)" }}
+            className="inline-flex items-center justify-center px-6 py-3 font-display uppercase tracking-widest text-sm hard-shadow bg-rojo text-white"
           >
             Volver al inicio
           </Link>
@@ -49,11 +48,14 @@ export const Route = createRootRoute({
           "Club Mediodía. Psicodelia doméstica desde la terraza. Nuevo álbum: Un globo en la terraza.",
       },
       { name: "author", content: "Club Mediodía" },
+      { name: "theme-color", content: "#000000" },
       {
         name: "google-site-verification",
         content: "n9Y52v1RM5CIckSDJmTYLYLM38GWwVAj4-TY41tpRCE",
       },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "es_ES" },
+      { property: "og:site_name", content: "Club Mediodía" },
       { property: "og:title", content: "Club Mediodía — Un globo en la terraza" },
       {
         property: "og:description",
@@ -111,9 +113,15 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   return (
     <>
+      <a
+        href="#contenido"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-3 focus:font-display focus:text-sm focus:font-bold focus:uppercase focus:tracking-widest focus:text-black"
+      >
+        Saltar al contenido
+      </a>
       <GrainOverlay />
       <Header />
-      <main>
+      <main id="contenido" tabIndex={-1} className="outline-none">
         <Outlet />
       </main>
       <Footer />

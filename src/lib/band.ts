@@ -17,7 +17,7 @@ export const BAND = {
     { name: "Mauri Armora Basanta", role: "Bajo y coros" },
   ],
   sameAs: [
-    "https://open.spotify.com/artist/573822769419",
+    "https://open.spotify.com/artist/5IKy6xHkbp2hEXmawT50Hj",
     "https://www.instagram.com/club.mediodia/",
     "https://www.youtube.com/channel/UCobKsproqA8miDdGqqVNwRA",
   ],

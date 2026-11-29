@@ -17,7 +17,7 @@ export function ShowCard({ show }: { show: Show }) {
     : null;
 
   return (
-    <div className="group relative flex flex-col md:flex-row gap-0 border border-white/10 overflow-hidden transition-all hover:border-orange/40">
+    <div className="group relative flex flex-col md:flex-row gap-0 border border-white/10 overflow-hidden transition-[color,background-color,border-color,opacity,transform,filter] hover:border-orange/40">
       {/* POSTER */}
       {poster && (
         <div className="relative w-full md:w-48 aspect-[3/4] md:aspect-auto shrink-0 overflow-hidden">
@@ -26,6 +26,8 @@ export function ShowCard({ show }: { show: Show }) {
             <img
               src={poster}
               alt={`Cartel ${show.city}`}
+              width={384}
+              height={512}
               loading="lazy"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
@@ -65,7 +67,7 @@ export function ShowCard({ show }: { show: Show }) {
         {/* CTA */}
         <div className="flex items-center gap-3 shrink-0">
           {show.sold_out ? (
-            <span className="px-4 py-2 font-display uppercase tracking-widest text-xs border border-white/20 text-white/40">
+            <span className="px-4 py-2 font-display uppercase tracking-widest text-xs border border-white/20 text-white/60">
               Agotado
             </span>
           ) : show.ticket_url ? (
@@ -73,12 +75,12 @@ export function ShowCard({ show }: { show: Show }) {
               href={show.ticket_url}
               target="_blank"
               rel="noreferrer"
-              className="px-5 md:px-7 py-3 bg-orange text-black font-display font-bold uppercase tracking-widest text-xs md:text-sm transition-all hover:bg-white hover:scale-105 active:scale-95"
+              className="px-5 md:px-7 py-3 bg-orange text-white hover:text-black font-display font-bold uppercase tracking-widest text-xs md:text-sm transition-[color,background-color,border-color,opacity,transform,filter] hover:bg-white hover:scale-105 active:scale-95"
             >
               Entradas
             </a>
           ) : (
-            <span className="font-display uppercase tracking-widest text-xs text-white/40">
+            <span className="font-display uppercase tracking-widest text-xs text-white/60">
               Próximamente
             </span>
           )}
