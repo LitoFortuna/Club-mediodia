@@ -64,6 +64,25 @@ export function Footer() {
           </div>
         </div>
       </div>
+
+      {/* Firma del estudio que ha desarrollado la web */}
+      <a
+        href="https://www.cerocaos.es/"
+        target="_blank"
+        rel="noopener"
+        className="mt-20 mx-auto w-fit flex items-center justify-center gap-3 text-[13px] font-medium uppercase tracking-[0.18em] text-gray-400 hover:text-white transition-colors"
+      >
+        <span>Desarrollado por</span>
+        <span
+          aria-hidden="true"
+          className="inline-flex items-center font-extrabold text-[22px] leading-none tracking-normal"
+          style={{ fontStretch: "62%" }}
+        >
+          <span className="text-[#0561d0]">C</span>
+          <span className="-ml-[0.32em] text-white">C</span>
+        </span>
+        <span>CeroCaos</span>
+      </a>
     </footer>
   );
 }
